@@ -12,7 +12,6 @@ export const profile = {
 export const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/rizqi1580/" },
   { label: "GitHub", href: "https://github.com/Rizqi1580" },
-  { label: "X", href: "https://x.com/RizqiAR17" },
   { label: "Instagram", href: "https://www.instagram.com/rizqiarr_15/" },
 ];
 
