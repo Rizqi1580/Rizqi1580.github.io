@@ -1,8 +1,8 @@
-import { Pixelify_Sans, Silkscreen } from "next/font/google";
+import { Atkinson_Hyperlegible, Jersey_20 } from "next/font/google";
 import "./globals.css";
 
-const fontPixel = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixel" });
-const fontLabel = Silkscreen({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-label" });
+const fontPixel = Jersey_20({ weight: "400", subsets: ["latin"], variable: "--font-pixel" });
+const fontText = Atkinson_Hyperlegible({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-text" });
 
 export const metadata = {
   title: "Rizqi Ar Rasyid | Portfolio",
@@ -11,16 +11,11 @@ export const metadata = {
 };
 
 // jalan sebelum render: pulihkan bahasa tersimpan
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add("js");var l=localStorage.getItem("lang");if(l==="id"||l==="en"){d.dataset.lang=l;d.lang=l;}}catch(e){}})();`;
+const bootScript = `(function(){try{var d=document.documentElement;var l=localStorage.getItem("lang");if(l==="id"||l==="en"){d.dataset.lang=l;d.lang=l;}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      data-lang="en"
-      className={`${fontPixel.variable} ${fontLabel.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" data-lang="en" className={`${fontPixel.variable} ${fontText.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

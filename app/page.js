@@ -1,233 +1,165 @@
+import Bag from "./components/Bag";
+import Dialogue from "./components/Dialogue";
+import Harvest from "./components/Harvest";
 import Header from "./components/Header";
-import PixelArt from "./components/PixelArt";
-import ProjectList from "./components/ProjectList";
-import Reveal from "./components/Reveal";
-import { Hills } from "./components/Scenery";
 import T from "./components/T";
 import { about, education, experiences, featured, focus, profile, projects, socialLinks, softSkills } from "./data";
-import { sprites } from "./sprites";
 
-function Banner() {
-  return (
-    <div className="banner" aria-hidden="true">
-      <PixelArt className="banner-cloud cloud-1" sprite={sprites.cloud} scale={5} />
-      <PixelArt className="banner-cloud cloud-2" sprite={sprites.cloud} scale={4} />
-      <PixelArt className="banner-sun" sprite={sprites.sun} scale={6} />
-      <Hills className="banner-hills hills-back" color="#5fa83a" base={20} amp={6} seed={3} />
-      <Hills className="banner-hills hills-front" color="#4f9a3a" base={26} amp={4} seed={7} />
-      <PixelArt className="banner-house" sprite={sprites.house} scale={6} />
-      <div className="field">
-        <div className="crops">
-          {Array.from({ length: 7 }, (_, i) => (
-            <span key={i} className="crop" />
-          ))}
-        </div>
-        <div className="crops crops-low">
-          {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} className="crop crop-red" />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+const github = socialLinks.find((link) => link.label === "GitHub");
+
+// satu bentuk data untuk semua petak ladang: proyek unggulan, proyek lain, lalu tunas ke GitHub
+const plots = [
+  { ...featured, category: featured.tag, links: [{ href: featured.link, label: featured.linkLabel }] },
+  ...projects.map((project) => ({
+    ...project,
+    facts: [{ label: { en: "Built with", id: "Dibuat dengan" }, value: project.tech.replaceAll(" · ", ", ") }],
+    links: [
+      project.demo && { href: project.demo, label: { en: "Live site", id: "Lihat web" } },
+      project.repo && { href: project.repo, label: { en: "Source code", id: "Kode sumber" } },
+    ].filter(Boolean),
+  })),
+  {
+    title: "GitHub",
+    crop: "tunas",
+    plot: { en: "More on GitHub", id: "Lainnya di GitHub" },
+    category: { en: "Still growing", id: "Masih tumbuh" },
+    description: {
+      en: "My other repositories live on GitHub, including the ones I am still working on.",
+      id: "Repositori saya yang lain ada di GitHub, termasuk yang masih saya kerjakan.",
+    },
+    links: [{ href: github.href, label: { en: "See all repositories", id: "Lihat semua repositori" } }],
+  },
+];
+
+const bag = [
+  ...focus,
+  { tool: "keranjang", title: { en: "Working with people", id: "Bekerja dengan orang" }, text: about[1], tools: softSkills },
+];
+
+const journal = [
+  ...experiences,
+  ...education.map((edu) => ({ role: edu.major, organization: edu.institution, period: edu.period, highlights: [] })),
+];
+
+// rumah, lumbung, kandang, kotak surat, dan ladang di gambar pembuka adalah tautan
+const spots = [
+  { className: "spot-house", href: "#about", en: "About", id: "Tentang" },
+  { className: "spot-barn", href: "#skills", en: "Skills", id: "Keahlian" },
+  { className: "spot-pen", href: "#experience", en: "Experience", id: "Pengalaman" },
+  { className: "spot-mail", href: "#contact", en: "Contact", id: "Kontak" },
+  { className: "spot-field", href: "#projects", en: "See the harvest", id: "Lihat hasil panen" },
+];
 
 export default function Home() {
   const year = new Date().getFullYear();
   const [primary, ...otherLinks] = socialLinks;
-  const github = socialLinks.find((link) => link.label === "GitHub");
 
   return (
     <>
-      <a href="#case-study" className="skip-link">
-        Skip to content
+      <a href="#projects" className="skip-link btn">
+        <T en="Skip to projects" id="Langsung ke proyek" />
       </a>
-      <Header handle={profile.handle} />
-      <Reveal />
 
-      <main id="top">
-        <section className="hero container">
-          <div>
-            <p className="label">
-              <T t={profile.eyebrow} />
-            </p>
-            <h1 className="headline">
-              <T t={profile.greeting} /> <span className="accent">{profile.name}</span>
-            </h1>
-          </div>
-          <div className="hero-side">
-            <p>
-              <T t={profile.intro} />
-            </p>
-            <a className="btn" href="#contact">
-              <T en="Get in touch" id="Hubungi saya" /> ▸
-            </a>
-          </div>
-        </section>
-
-        <div className="container">
-          <Banner />
+      <div id="top" className="farm">
+        <Header handle={profile.handle} />
+        <div className="posts" aria-hidden="true" />
+        <div className="board title-board">
+          <h1>{profile.name}</h1>
+          <p>
+            <T t={profile.intro} />
+          </p>
         </div>
-
-        <section className="container intro" aria-labelledby="about-title">
-          <div className="about" data-reveal>
-            <h2 id="about-title" className="label">
-              <T en="About" id="Tentang" />
-            </h2>
-            <div className="about-text">
-              {about.map((p) => (
-                <p key={p.en}>
-                  <T t={p} />
-                </p>
-              ))}
-              <p className="label">
-                {softSkills.map((s, i) => (
-                  <span key={s.en}>
-                    {i > 0 && " · "}
-                    <T t={s} />
-                  </span>
-                ))}
-              </p>
-            </div>
-          </div>
-
-          <div className="focus-grid">
-            {focus.map((item, i) => (
-              <article key={item.title.en} className="focus" data-reveal>
-                <p className="label focus-label">
-                  <PixelArt sprite={sprites[item.icon]} scale={3} />
-                  {String(i + 1).padStart(2, "0")} · <T t={item.stage} />
-                </p>
-                <h3>
-                  <T t={item.title} />
-                </h3>
-                <p>
-                  <T t={item.text} />
-                </p>
-                <p className="label focus-tools">{item.tools.join(" · ")}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="case-study" className="container section">
-          <div className="section-head" data-reveal>
-            <h2>
-              <T en="Featured case study" id="Studi kasus utama" />
-            </h2>
-            <p className="label tag">
-              <span className="tag-dot" /> <T t={featured.tag} />
-            </p>
-          </div>
-
-          <div className="case">
-            <div className="frame case-frame" data-reveal>
-              <div className="frame-inner">
-                {featured.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={featured.image} alt={`Screenshot of ${featured.title}`} />
-                ) : (
-                  <PixelArt sprite={sprites[featured.icon]} scale={20} />
-                )}
-              </div>
-            </div>
-
-            <div className="case-body" data-reveal>
-              <p className="label">{featured.title}</p>
-              <h3>
-                <T t={featured.heading} />
-              </h3>
-              <p>
-                <T t={featured.description} />
-              </p>
-              <div className="facts">
-                {featured.facts.map((fact) => (
-                  <div key={fact.label.en} className="fact">
-                    <p className="label">
-                      <T t={fact.label} />
-                    </p>
-                    <p className="fact-value">{typeof fact.value === "string" ? fact.value : <T t={fact.value} />}</p>
-                    <p className="fact-note">
-                      <T t={fact.note} />
-                    </p>
-                  </div>
-                ))}
-                <a className="fact fact-wide" href={featured.link} target="_blank" rel="noreferrer">
-                  <p className="label">
-                    <T en="Write-up" id="Tulisan" />
-                  </p>
-                  <p className="fact-value">
-                    <T t={featured.linkLabel} /> ↗
-                  </p>
-                  <p className="fact-note">Medium</p>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" className="container section">
-          <h2 className="section-title" data-reveal>
-            <T en="Other projects" id="Proyek lain" />
-          </h2>
-          <div data-reveal>
-            <ProjectList projects={projects}>
-              <a className="btn github-btn" href={github.href} target="_blank" rel="noreferrer">
-                <T en="See all repositories on GitHub" id="Lihat semua repositori di GitHub" /> ▸
-              </a>
-            </ProjectList>
-          </div>
-        </section>
-
-        <section id="experience" className="container section">
-          <h2 className="section-title" data-reveal>
-            <T en="Experience" id="Pengalaman" />
-          </h2>
-          <ol className="timeline" data-reveal>
-            {experiences.map((exp) => (
-              <li key={exp.organization + exp.period}>
-                <p className="label">{exp.period}</p>
-                <div>
-                  <h3>
-                    <T t={exp.role} />, {exp.organization}
-                  </h3>
-                  <ul>
-                    {exp.highlights.map((h) => (
-                      <li key={h.en}>
-                        <T t={h} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-            {education.map((edu) => (
-              <li key={edu.institution}>
-                <p className="label">
-                  <T t={edu.period} />
-                </p>
-                <div>
-                  <h3>
-                    <T t={edu.major} />, {edu.institution}
-                  </h3>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="contact" className="container cta">
-          <h2 className="cta-title" data-reveal>
-            <T en="Let's" id="Mari" />{" "}
-            <span className="accent">
-              <T en="connect" id="terhubung" />
+        {spots.map((spot) => (
+          <a key={spot.href} href={spot.href} className={`spot ${spot.className}`}>
+            <span className="sign pixel">
+              <T en={spot.en} id={spot.id} />
             </span>
-          </h2>
-          <div className="cta-side" data-reveal>
-            <a className="btn btn-wide" href={primary.href} target="_blank" rel="noreferrer">
-              {primary.label} <span aria-hidden="true">▸</span>
+          </a>
+        ))}
+        <div className="chicken" aria-hidden="true" />
+      </div>
+
+      <main>
+        <section id="projects" className="lawn">
+          <div className="wrap">
+            <div className="board intro-board">
+              <h2>
+                <T en="The harvest" id="Hasil panen" />
+              </h2>
+              <p>
+                <T
+                  en="Each ripe crop is a finished project. Pick one to see what is inside."
+                  id="Setiap tanaman yang berbuah adalah proyek yang sudah selesai. Pilih satu untuk melihat isinya."
+                />
+              </p>
+            </div>
+            <Harvest projects={plots} />
+          </div>
+        </section>
+
+        <section className="shed">
+          <div className="wrap">
+            <div id="skills">
+              <Bag items={bag} />
+            </div>
+            <div id="experience" className="board journal">
+              <h2>
+                <T en="Seasons so far" id="Musim yang sudah dilalui" />
+              </h2>
+              <p>
+                <T en="Work, organizations, and education." id="Pekerjaan, organisasi, dan pendidikan." />
+              </p>
+              <ol>
+                {journal.map((entry, i) => (
+                  <li key={entry.organization + entry.role.en}>
+                    {entry.highlights.length > 0 ? (
+                      <details open={i === 0}>
+                        <summary>
+                          <Entry entry={entry} />
+                        </summary>
+                        <ul>
+                          {entry.highlights.map((h) => (
+                            <li key={h.en}>
+                              <T t={h} />
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <div className="plain">
+                        <Entry entry={entry} />
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="dusk">
+          <div className="wrap narrow">
+            <Dialogue greeting={profile.greeting} name={profile.handle} lines={about} />
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="night">
+        <div className="wrap letter">
+          <div className="board">
+            <h2>
+              <T en="Send a letter to the farm" id="Kirim surat ke kebun" />
+            </h2>
+            <p>
+              <T
+                en="Have an idea to grow together, or a role that fits? Let me know."
+                id="Punya ide yang ingin ditanam bersama, atau lowongan yang cocok? Kabari saya."
+              />
+            </p>
+            <a className="btn pixel" href={primary.href} target="_blank" rel="noreferrer">
+              <T en={`Message me on ${primary.label}`} id={`Hubungi lewat ${primary.label}`} />
             </a>
-            <p className="cta-links">
+            <p className="other-links">
               {otherLinks.map((link) => (
                 <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
                   {link.label}
@@ -235,19 +167,23 @@ export default function Home() {
               ))}
             </p>
           </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <div className="container footer-inner">
-          <span>
-            © {year} {profile.handle}
-          </span>
-          <a href="#top">
-            <T en="Back to top" id="Kembali ke atas" /> ▴
-          </a>
         </div>
+        <p className="copyright">
+          © {year} {profile.name}
+        </p>
       </footer>
     </>
+  );
+}
+
+function Entry({ entry }) {
+  return (
+    <span className="entry">
+      <span className="entry-role pixel">
+        <T t={entry.role} />
+      </span>
+      <span className="entry-org">{entry.organization}</span>
+      <span className="entry-period">{typeof entry.period === "string" ? entry.period : <T t={entry.period} />}</span>
+    </span>
   );
 }

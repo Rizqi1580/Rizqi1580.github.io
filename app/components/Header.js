@@ -6,9 +6,11 @@ import PixelArt from "./PixelArt";
 import T from "./T";
 
 const links = [
-  { href: "#case-study", en: "Case study", id: "Studi kasus" },
   { href: "#projects", en: "Projects", id: "Proyek" },
+  { href: "#skills", en: "Skills", id: "Keahlian" },
   { href: "#experience", en: "Experience", id: "Pengalaman" },
+  { href: "#about", en: "About", id: "Tentang" },
+  { href: "#contact", en: "Contact", id: "Kontak" },
 ];
 
 // bahasa aktif disimpan di <html data-lang>
@@ -33,34 +35,25 @@ export default function Header({ handle }) {
   const lang = useSyncExternalStore(subscribeLang, readLang, () => "en");
 
   return (
-    <header className="header container">
-      <a href="#top" className="logo">
+    <header className="header wrap">
+      <a href="#top" className="logo pixel">
         <PixelArt sprite={sprites.sprout} scale={3} />
         {handle}
       </a>
-      <nav className="nav" aria-label="Main">
+      <nav className="nav pixel" aria-label="Main">
         {links.map((link) => (
           <a key={link.href} href={link.href}>
             <T en={link.en} id={link.id} />
           </a>
         ))}
-        <a href="#contact" className="nav-cta">
-          <T en="Contact" id="Kontak" /> ▸
-        </a>
-        <span className="lang-toggle" role="group" aria-label="Language">
-          {["en", "id"].map((code) => (
-            <button
-              key={code}
-              type="button"
-              aria-pressed={lang === code}
-              className={lang === code ? "is-active" : ""}
-              onClick={() => applyLang(code)}
-            >
-              {code.toUpperCase()}
-            </button>
-          ))}
-        </span>
       </nav>
+      <span className="lang-toggle pixel" role="group" aria-label="Language">
+        {["en", "id"].map((code) => (
+          <button key={code} type="button" aria-pressed={lang === code} onClick={() => applyLang(code)}>
+            {code.toUpperCase()}
+          </button>
+        ))}
+      </span>
     </header>
   );
 }

@@ -30,6 +30,7 @@ export const focus = [
   {
     stage: { en: "Seed", id: "Benih" },
     icon: "seed",
+    tool: "sekop",
     title: { en: "Web development", id: "Pengembangan web" },
     text: {
       en: "Backend work in PHP and Laravel, and web apps built with Next.js and Nest.js.",
@@ -40,6 +41,7 @@ export const focus = [
   {
     stage: { en: "Sprout", id: "Tunas" },
     icon: "sprout",
+    tool: "gembor",
     title: { en: "Data & AI", id: "Data & AI" },
     text: {
       en: "Predictive modeling with Random Forest, and a growing interest in AI and data analytics.",
@@ -50,6 +52,7 @@ export const focus = [
   {
     stage: { en: "Harvest", id: "Panen" },
     icon: "harvest",
+    tool: "sabit",
     title: { en: "Games & systems", id: "Game & sistem" },
     text: {
       en: "A Java Tetris built on OOP principles, and a client-server multiplayer game with email notifications.",
@@ -66,9 +69,11 @@ export const softSkills = [
   { en: "Project coordination", id: "Koordinasi proyek" },
 ];
 
+// crop: gambar tanaman di ladang (cabai, jagung, kopi, padi, labu, tunas, benih)
 // image: screenshot di public/, contoh "/projects/todo.png"
 export const featured = {
   title: "Electricity Demand Prediction",
+  crop: "padi",
   icon: "data",
   tag: { en: "Featured · Data science", id: "Unggulan · Data science" },
   heading: { en: "Predicting electricity demand", id: "Memprediksi kebutuhan listrik" },
@@ -89,6 +94,7 @@ export const featured = {
 export const projects = [
   {
     title: "To do list web",
+    crop: "cabai",
     icon: "web",
     category: { en: "Web app", id: "Aplikasi web" },
     tech: "Next.js · Nest.js",
@@ -102,6 +108,7 @@ export const projects = [
   },
   {
     title: "Multiplayer Rock-Paper-Scissors",
+    crop: "jagung",
     icon: "game",
     category: { en: "Game & networking", id: "Game & jaringan" },
     tech: "Client-server · SMTP",
@@ -114,6 +121,7 @@ export const projects = [
   },
   {
     title: "PlastiCraft",
+    crop: "kopi",
     icon: "web",
     category: { en: "Website", id: "Website" },
     tech: "Next.js",
@@ -127,6 +135,7 @@ export const projects = [
   },
   {
     title: "Tetris",
+    crop: "labu",
     icon: "game",
     category: { en: "Desktop game", id: "Game desktop" },
     tech: "Java · OOP",
