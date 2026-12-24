@@ -2,7 +2,29 @@
 
 const leaf = { G: "#2f6b2a", g: "#4f9a3a", l: "#7cc24e" };
 
+const ink = { k: "currentColor" };
+
 export const sprites = {
+  note: {
+    palette: ink,
+    rows: ["..kkkkkk", "..kkkkkk", "..k....k", "..k....k", "..k....k", ".kk...kk", "kkk..kkk", "kk...kk."],
+  },
+
+  speaker: {
+    palette: ink,
+    rows: ["...k..k.", "..kk...k", "kkkk.k.k", "kkkk.k.k", "kkkk.k.k", "kkkk.k.k", "..kk...k", "...k..k."],
+  },
+
+  speakerOff: {
+    palette: ink,
+    rows: ["...k....", "..kk....", "kkkk....", "kkkk.k.k", "kkkk..k.", "kkkk.k.k", "..kk....", "...k...."],
+  },
+
+  up: {
+    palette: ink,
+    rows: ["...kk...", "..kkkk..", ".kkkkkk.", "kkkkkkkk", "...kk...", "...kk...", "...kk...", "...kk..."],
+  },
+
   sun: {
     palette: { s: "#ffd84a", S: "#f7a531", c: "#fff3a8" },
     rows: [

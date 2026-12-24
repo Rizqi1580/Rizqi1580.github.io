@@ -3,6 +3,7 @@ import Dialogue from "./components/Dialogue";
 import Harvest from "./components/Harvest";
 import Header from "./components/Header";
 import T from "./components/T";
+import ToTop from "./components/ToTop";
 import { about, education, experiences, featured, focus, profile, projects, socialLinks, softSkills } from "./data";
 
 const github = socialLinks.find((link) => link.label === "GitHub");
@@ -60,8 +61,9 @@ export default function Home() {
         <T en="Skip to projects" id="Langsung ke proyek" />
       </a>
 
+      <Header handle={profile.handle} />
+
       <div id="top" className="farm">
-        <Header handle={profile.handle} />
         <div className="posts" aria-hidden="true" />
         <div className="board title-board">
           <h1>{profile.name}</h1>
@@ -172,6 +174,8 @@ export default function Home() {
           © {year} {profile.name}
         </p>
       </footer>
+
+      <ToTop />
     </>
   );
 }

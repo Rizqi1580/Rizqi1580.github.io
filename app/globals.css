@@ -33,6 +33,7 @@ html[data-lang="id"] body [lang="en"] {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* tinggi .header */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -176,14 +177,24 @@ button {
   image-rendering: pixelated;
 }
 
+/* Menu ikut layar: tembus pandang di atas langit, jadi papan kayu setelah digulir */
 .header {
-  position: relative;
-  z-index: 2;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  font-size: 25px;
+}
+
+.header.is-scrolled {
+  background: var(--plank);
+  box-shadow: inset 0 4px var(--plank-light), inset 0 -4px var(--plank-dark), 0 4px var(--ink);
+}
+
+.header-row {
   display: flex;
   align-items: center;
   gap: 24px;
   padding-block: 12px;
-  font-size: 25px;
 }
 
 .header a {
@@ -208,8 +219,61 @@ button {
   gap: 24px;
 }
 
+.audio,
 .lang-toggle {
   display: flex;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.icon-btn:hover {
+  color: #8b2f2f;
+}
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+
+/* pemutar YouTube minimal 200x200 */
+.radio {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  padding: 12px;
+}
+
+.radio iframe {
+  display: block;
+  width: 260px;
+  height: 200px;
+  border: 0;
+}
+
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 4;
+  padding: 14px;
+}
+
+.to-top svg {
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .lang-toggle button {
@@ -745,8 +809,13 @@ button {
     display: none;
   }
 
-  .header {
+  .header-row {
+    gap: 12px;
     padding-block: 10px;
+  }
+
+  .radio iframe {
+    width: 200px;
   }
 
   .title-board {

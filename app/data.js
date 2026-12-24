@@ -1,3 +1,6 @@
+// musik latar: bagian setelah youtu.be/ di tautan video
+export const music = { youtubeId: "BLJ_o7urUVc", title: "Harvest Moon: Back to Nature, main theme" };
+
 export const profile = {
   name: "Rizqi Ar Rasyid",
   handle: "Rizqi",

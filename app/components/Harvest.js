@@ -21,7 +21,7 @@ export default function Harvest({ projects }) {
     <div className="harvest">
       <div className="plots">
         {projects.map((project, i) => (
-          <button key={project.title} type="button" className="plot" aria-pressed={i === active} onClick={() => pick(i)}>
+          <button key={project.title} type="button" className="plot" data-sound="panen" aria-pressed={i === active} onClick={() => pick(i)}>
             <span className={`crop crop-${project.crop}`} aria-hidden="true" />
             <span className="sign pixel">{project.plot ? <T t={project.plot} /> : project.title}</span>
           </button>

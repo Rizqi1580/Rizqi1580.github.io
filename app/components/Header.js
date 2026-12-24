@@ -2,7 +2,10 @@
 
 import { useSyncExternalStore } from "react";
 import { sprites } from "../sprites";
+import useScrolled from "../useScrolled";
+import Music from "./Music";
 import PixelArt from "./PixelArt";
+import SoundToggle from "./SoundToggle";
 import T from "./T";
 
 const links = [
@@ -33,27 +36,34 @@ const readLang = () => (document.documentElement.dataset.lang === "id" ? "id" : 
 
 export default function Header({ handle }) {
   const lang = useSyncExternalStore(subscribeLang, readLang, () => "en");
+  const scrolled = useScrolled(8);
 
   return (
-    <header className="header wrap">
-      <a href="#top" className="logo pixel">
-        <PixelArt sprite={sprites.sprout} scale={3} />
-        {handle}
-      </a>
-      <nav className="nav pixel" aria-label="Main">
-        {links.map((link) => (
-          <a key={link.href} href={link.href}>
-            <T en={link.en} id={link.id} />
-          </a>
-        ))}
-      </nav>
-      <span className="lang-toggle pixel" role="group" aria-label="Language">
-        {["en", "id"].map((code) => (
-          <button key={code} type="button" aria-pressed={lang === code} onClick={() => applyLang(code)}>
-            {code.toUpperCase()}
-          </button>
-        ))}
-      </span>
+    <header className={`header${scrolled ? " is-scrolled" : ""}`}>
+      <div className="wrap header-row">
+        <a href="#top" className="logo pixel">
+          <PixelArt sprite={sprites.sprout} scale={3} />
+          {handle}
+        </a>
+        <nav className="nav pixel" aria-label="Main">
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              <T en={link.en} id={link.id} />
+            </a>
+          ))}
+        </nav>
+        <span className="audio">
+          <Music lang={lang} />
+          <SoundToggle lang={lang} />
+        </span>
+        <span className="lang-toggle pixel" role="group" aria-label="Language">
+          {["en", "id"].map((code) => (
+            <button key={code} type="button" aria-pressed={lang === code} onClick={() => applyLang(code)}>
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </span>
+      </div>
     </header>
   );
 }
