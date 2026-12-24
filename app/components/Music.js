@@ -1,30 +1,33 @@
 "use client";
 
-import { useState } from "react";
-import { music } from "../data";
+import { useEffect, useSyncExternalStore } from "react";
+import { DEFAULT_VOLUME, getVolume, isPlaying, setVolume, startMusic, subscribeMusic, toggleMusic } from "../music";
 import { sprites } from "../sprites";
 import PixelArt from "./PixelArt";
 
-// Musik latar dari YouTube. Pemutarnya baru dimuat saat tombol ditekan, dan harus tetap terlihat (aturan YouTube).
 export default function Music({ lang }) {
-  const [open, setOpen] = useState(false);
+  const playing = useSyncExternalStore(subscribeMusic, isPlaying, () => false);
+  const volume = useSyncExternalStore(subscribeMusic, getVolume, () => DEFAULT_VOLUME);
+
+  useEffect(startMusic, []);
+
   const label = { en: "Background music", id: "Musik latar" }[lang];
 
   return (
     <>
-      <button type="button" className="icon-btn" aria-label={label} title={label} aria-pressed={open} onClick={() => setOpen(!open)}>
+      <button type="button" className="icon-btn music-btn" aria-label={label} title={label} aria-pressed={playing} onClick={toggleMusic}>
         <PixelArt sprite={sprites.note} scale={3} />
       </button>
-      {open && (
-        <div className="radio sign">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${music.youtubeId}?autoplay=1&loop=1&playlist=${music.youtubeId}&playsinline=1`}
-            title={music.title}
-            allow="autoplay; encrypted-media"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        </div>
-      )}
+      <input
+        type="range"
+        className="volume"
+        min="0"
+        max="100"
+        step="5"
+        value={volume}
+        aria-label={{ en: "Music volume", id: "Volume musik" }[lang]}
+        onChange={(event) => setVolume(Number(event.target.value))}
+      />
     </>
   );
 }

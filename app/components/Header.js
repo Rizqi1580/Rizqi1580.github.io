@@ -43,7 +43,7 @@ export default function Header({ handle }) {
       <div className="wrap header-row">
         <a href="#top" className="logo pixel">
           <PixelArt sprite={sprites.sprout} scale={3} />
-          {handle}
+          <span className="logo-name">{handle}</span>
         </a>
         <nav className="nav pixel" aria-label="Main">
           {links.map((link) => (
