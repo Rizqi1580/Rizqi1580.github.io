@@ -6,7 +6,7 @@ export const DEFAULT_VOLUME = 35;
 let player; // terisi setelah pemutar siap
 let loading = false;
 let playing = false;
-let wanted; // pilihan pengunjung, menyala kecuali pernah dimatikan
+let wanted = true; // selalu menyala di awal kunjungan, dimatikan lewat navbar
 let volume;
 
 const listeners = new Set();
@@ -48,16 +48,16 @@ export function setVolume(next) {
   emit();
 }
 
-export function toggleMusic() {
-  wanted = !playing;
-  save("music", wanted ? "on" : "off");
-  if (wanted) play();
-  else player?.pauseVideo();
+export function playMusic() {
+  wanted = true;
+  // kalau pemutar belum siap, onReady yang memulainya
+  player?.playVideo();
 }
 
-function play() {
-  if (player) player.playVideo();
-  else load();
+export function toggleMusic() {
+  if (!playing) return playMusic();
+  wanted = false;
+  player.pauseVideo();
 }
 
 function load() {
@@ -107,7 +107,7 @@ function onError() {
 // Browser memblokir suara sebelum pengunjung menekan sesuatu, jadi coba lagi pada tekanan pertama.
 function onFirstPress(event) {
   // tombol musik mengurus dirinya sendiri lewat toggleMusic
-  if (wanted && !event.target.closest?.(".music-btn")) play();
+  if (!event.target.closest?.(".music-btn")) playMusic();
 }
 
 function stopWaiting() {
@@ -118,12 +118,11 @@ function stopWaiting() {
 // jeda saat pengunjung pindah tab, misalnya setelah membuka tautan proyek
 function onVisibility() {
   if (document.hidden) player?.pauseVideo();
-  else if (wanted) play();
+  else if (wanted) playMusic();
 }
 
 export function startMusic() {
-  wanted = read("music") !== "off";
-  if (wanted) load();
+  load();
   document.addEventListener("pointerup", onFirstPress);
   document.addEventListener("keydown", onFirstPress);
   document.addEventListener("visibilitychange", onVisibility);

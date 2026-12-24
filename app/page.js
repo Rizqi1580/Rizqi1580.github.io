@@ -1,5 +1,6 @@
 import Bag from "./components/Bag";
 import Dialogue from "./components/Dialogue";
+import Gate from "./components/Gate";
 import Harvest from "./components/Harvest";
 import Header from "./components/Header";
 import T from "./components/T";
@@ -57,6 +58,8 @@ export default function Home() {
 
   return (
     <>
+      <Gate name={profile.name} />
+
       <a href="#projects" className="skip-link btn">
         <T en="Skip to projects" id="Langsung ke proyek" />
       </a>

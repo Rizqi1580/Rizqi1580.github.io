@@ -177,6 +177,40 @@ button {
   image-rendering: pixelated;
 }
 
+/* Layar pembuka: gambar dan letak papannya sama dengan .farm, jadi kebun terasa langsung hidup */
+.gate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background:
+    url("/kebun/siang.png") 50% 0 / 2560px 720px no-repeat,
+    url("/kebun/rumput.png") 50% 720px / 384px 384px;
+  image-rendering: pixelated;
+}
+
+html[data-gate] {
+  overflow: hidden;
+}
+
+html[data-gate] .gate {
+  display: block;
+}
+
+html[data-gate] body > :not(.gate, .music-player) {
+  visibility: hidden;
+}
+
+.title-board .btn {
+  margin-bottom: 14px;
+}
+
+.title-board .gate-name {
+  margin-bottom: 18px;
+  font-size: 56px;
+  line-height: 1;
+}
+
 /* Menu ikut layar: tembus pandang di atas langit, jadi papan kayu setelah digulir */
 .header {
   position: fixed;
@@ -871,8 +905,15 @@ button {
     width: min(350px, 100% - 24px);
   }
 
-  .title-board h1 {
+  .title-board h1,
+  .title-board .gate-name {
     font-size: 40px;
+  }
+
+  .gate {
+    background-image: url("/kebun/siang-hp.png"), url("/kebun/rumput.png");
+    background-position: 50% 0, 50% 762px;
+    background-size: 810px 762px, 384px 384px;
   }
 
   .title-board p {

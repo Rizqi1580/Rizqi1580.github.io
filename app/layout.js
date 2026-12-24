@@ -10,8 +10,8 @@ export const metadata = {
     "Portfolio of Rizqi Ar Rasyid, Informatics Engineering student at Institut Teknologi Sepuluh Nopember.",
 };
 
-// jalan sebelum render: pulihkan bahasa tersimpan
-const bootScript = `(function(){try{var d=document.documentElement;var l=localStorage.getItem("lang");if(l==="id"||l==="en"){d.dataset.lang=l;d.lang=l;}}catch(e){}})();`;
+// jalan sebelum render: pulihkan bahasa tersimpan, tampilkan layar pembuka (Gate.js)
+const bootScript = `(function(){try{var d=document.documentElement;d.dataset.gate="on";var l=localStorage.getItem("lang");if(l==="id"||l==="en"){d.dataset.lang=l;d.lang=l;}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
